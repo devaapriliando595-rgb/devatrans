@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVATRANS - Solusi Transportasi & Logistik Modern</title>
+  <meta name="description" content="DEVATRANS - Layanan transportasi dan logistik cepat, aman, dan efisien di seluruh Indonesia. Kontak via WhatsApp untuk pemesanan." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="DEVATRANS - Solusi Transportasi & Logistik Modern" />
+  <meta property="og:description" content="Layanan transportasi & logistik cepat, aman, dan efisien. Hubungi kami via WhatsApp untuk pemesanan." />
+  <meta property="og:type" content="website" />
+  <!-- Favicon (letakkan file favicon.ico di folder yang sama atau sesuaikan path) -->
+  <link rel="icon" href="favicon.ico" />
+
+  <!-- FONT & ICON -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ========== GAYA DASAR ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :focus { outline: 3px solid rgba(255,235,59,0.6); outline-offset: 2px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #1a237e, #0d47a1, #283593);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* skip link */
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      background: #fff;
+      color: #1a237e;
+      padding: 8px 12px;
+      z-index: 999;
+    }
+    .skip-link:focus { left: 10px; top: 10px; border-radius: 6px; }
+
+    /* ========== HEADER ========== */
+    header {
+      text-align: center;
+      color: white;
+      padding: 60px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* Animasi truk */
+    .truck {
+      position: absolute;
+      bottom: 0;
+      left: -100px;
+      font-size: 3rem;
+      color: #ffeb3b;
+      animation: truckMove 12s linear infinite;
+      pointer-events: none;
+      aria-hidden: true;
+    }
+    @keyframes truckMove {
+      0% { left: -100px; transform: rotateY(0); }
+      50% { left: 90%; transform: rotateY(0); }
+      51% { transform: rotateY(180deg); }
+      100% { left: -100px; transform: rotateY(180deg); }
+    }
+
+    /* ========== NAVIGATION ========== */
+    nav[role="navigation"] {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 15px 0;
+      gap: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s;
+    }
+    nav a:hover, nav a:focus {
+      color: #ffeb3b;
+      text-shadow: 0 0 10px #ffeb3b;
+    }
+
+    /* ========== SECTIONS ========== */
+    main { padding-bottom: 40px; }
+    section {
+      display: none;
+      max-width: 1000px;
+      background: rgba(255,255,255,0.96);
+      margin: 60px auto;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 0.8s ease;
+      backdrop-filter: blur(5px);
+    }
+    section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+      color: #1a237e;
+      margin-bottom: 20px;
+      border-left: 6px solid #ffeb3b;
+      padding-left: 10px;
+    }
+
+    ul { margin-left: 20px; line-height: 1.8; }
+
+    /* ========== FORM ========== */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 620px;
+    }
+    label { font-weight: 600; color: #1a237e; }
+    input, textarea, select {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    input[type="date"]::-webkit-inner-spin-button,
+    input[type="time"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    input:focus, textarea:focus, select:focus {
+      border-color: #3949ab;
+      box-shadow: 0 0 6px rgba(26,35,126,0.25);
+      outline: none;
+    }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .row .col { flex:1; min-width:140px; }
+
+    button {
+      background: linear-gradient(to right, #1a237e, #3949ab);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      align-self: start;
+    }
+    button:hover, button:focus {
+      box-shadow: 0 0 20px #1a237e;
+      transform: translateY(-2px);
+    }
+    .alert {
+      display: none;
+      background: #4caf50;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      text-align: left;
+      font-weight: 600;
+      animation: fadeIn 0.4s ease;
+    }
+    .error {
+      background: #e53935;
+      color: white;
+      font-weight: 700;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 60px;
+    }
+    footer .social a {
+      color: #ffeb3b;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: 0.3s;
+    }
+    footer .social a:hover {
+      color: #fff;
+      transform: scale(1.2);
+      text-shadow: 0 0 10px #fff;
+    }
+
+    /* ========== WHATSAPP FLOAT BUTTON ========== */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      text-align: center;
+      font-size: 30px;
+      line-height: 60px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 100;
+      transition: 0.3s;
+    }
+    .wa-float:hover, .wa-float:focus { transform: scale(1.08); background: #1ebd5a; }
+
+    /* ========== RESPONSIVE ========== */
+    @media(max-width:768px) {
+      section { margin: 30px 20px; padding: 30px 20px; }
+      header h1 { font-size: 2rem; }
+      .truck { font-size: 2.2rem; }
+    }
+
+    /* ========== BACKGROUND PARTICLE CANVAS ========== */
+    canvas#particleCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Lewati ke konten</a>
+
+<header>
+  <h1 aria-label="DEVATRANS"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> DEVATRANS</h1>
+  <p>Solusi Transportasi & Logistik Modern Indonesia</p>
+  <div class="truck" aria-hidden="true"><i class="fa-solid fa-truck"></i></div>
+</header>
+
+<nav role="navigation" aria-label="Menu utama">
+  <a href="#beranda" onclick="showSection('beranda')" aria-controls="beranda"><i class="fa-solid fa-house" aria-hidden="true"></i> Beranda</a>
+  <a href="#profil" onclick="showSection('profil')" aria-controls="profil"><i class="fa-solid fa-building" aria-hidden="true"></i> Profil</a>
+  <a href="#visi" onclick="showSection('visi')" aria-controls="visi"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Visi & Misi</a>
+  <a href="#pesan" onclick="showSection('pesan')" aria-controls="pesan"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Pemesanan</a>
+</nav>
+
+<main id="mainContent" tabindex="-1">
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <section id="beranda" class="active" tabindex="0">
+    <h2>Selamat Datang di DEVATRANS</h2>
+    <p>
+      DEVATRANS adalah perusahaan transportasi dan logistik modern yang menghadirkan layanan cepat, aman, dan efisien 
+      untuk pengiriman barang di seluruh Indonesia. Kami menggabungkan keahlian manusia dan teknologi digital untuk 
+      menciptakan pengalaman pengiriman terbaik.
+    </p>
+  </section>
+
+  <section id="profil" tabindex="0">
+    <h2>Profil Perusahaan</h2>
+    <p>
+      <strong>DEVATRANS</strong> adalah solusi transportasi dan distribusi yang didesain untuk dunia modern. Kami hadir dengan visi 
+      menghadirkan konektivitas tanpa batas antara pelanggan, bisnis, dan pasar nasional.
+    </p>
+    <ul>
+      <li><i class="fa-solid fa-truck" aria-hidden="true"></i> Pengiriman barang cepat & aman</li>
+      <li><i class="fa-solid fa-box" aria-hidden="true"></i> Jasa angkut & material bangunan</li>
+      <li><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Tracking real-time</li>
+      <li><i class="fa-solid fa-headset" aria-hidden="true"></i> Dukungan pelanggan 24/7</li>
+    </ul>
+  </section>
+
+  <section id="visi" tabindex="0">
+    <h2>Visi & Misi Kami</h2>
+    <h3>Visi:</h3>
+    <p>Menjadi perusahaan logistik dan transportasi paling inovatif dan terpercaya di Asia Tenggara.</p>
+    <h3>Misi:</h3>
+    <ul>
+      <li>Memberikan layanan berkualitas tinggi dan transparan.</li>
+      <li>Mengutamakan kepuasan pelanggan di setiap pengiriman.</li>
+      <li>Menerapkan teknologi mutakhir dalam sistem logistik.</li>
+      <li>Berperan aktif dalam membangun konektivitas nasional.</li>
+    </ul>
+  </section>
+
+  <section id="pesan" aria-labelledby="formPesananHeading" tabindex="0">
+    <h2 id="formPesananHeading">Pemesanan Produk / Layanan</h2>
+    <form id="formPesanan" novalidate>
+      <label for="nama">Nama Lengkap:</label>
+      <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda" aria-required="true">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required placeholder="Masukkan email Anda" aria-required="true">
+
+      <label for="phone">Nomor Telepon (WhatsApp):</label>
+      <input type="tel" id="phone" name="phone" placeholder="+628xxxx" pattern="^\+?\d{9,15}$" aria-describedby="phoneHelp" required>
+      <small id="phoneHelp" style="display:block;color:#555;margin-top:4px;">Format contoh: +628123456789</small>
+
+      <label for="layanan">Pilih Produk / Layanan:</label>
+      <select id="layanan" name="layanan" aria-required="true">
+        <option value="Jasa Angkut">Jasa Angkut</option>
+        <option value="Pembelian Material Bangunan">Pembelian Material Bangunan</option>
+        <option value="Pengiriman Barang">Pengiriman Barang</option>
+        <option value="Layanan Logistik">Layanan Logistik</option>
+        <option value="Konsultasi Transportasi">Konsultasi Transportasi</option>
+      </select>
+
+      <div class="row">
+        <div class="col">
+          <label for="tanggal">Tanggal Pemesanan:</label>
+          <input type="date" id="tanggal" name="tanggal" required aria-required="true">
+        </div>
+        <div class="col">
+          <label for="jam">Waktu / Jam Pengambilan:</label>
+          <input type="time" id="jam" name="jam" required aria-required="true">
+        </div>
+      </div>
+
+      <label for="deskripsi">Deskripsi Pesanan:</label>
+      <textarea id="deskripsi" name="deskripsi" rows="4" placeholder="Tuliskan detail pesanan Anda..." required aria-required="true"></textarea>
+
+      <div>
+        <button type="submit" id="submitBtn"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Kirim Pesanan via WhatsApp</button>
+      </div>
+    </form>
+
+    <div id="alertBox" class="alert" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 DEVATRANS | Semua Hak Dilindungi</p>
+  <div class="social" aria-hidden="false">
+    <a href="https://wa.me/6285702791646" target="_blank" rel="noopener" title="Hubungi via WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    <a href="https://instagram.com/devaaprill___" target="_blank" rel="noopener" title="Kunjungi Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+  </div>
+</footer>
+
+<a href="https://wa.me/6285702791646" target="_blank" class="wa-float" title="Chat via WhatsApp" aria-label="Chat via WhatsApp">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</a>
+
+<script>
+  // Helper: escape HTML to avoid XSS when adding text to DOM
+  function escapeHTML(str = '') {
+    return str.replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
+  // Navigasi antar section (memperbarui fokus untuk aksesibilitas)
+  function showSection(id) {
+    document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+      target.focus({preventScroll:true});
+      // scroll to top smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    }
+  }
+
+  // Form handling with validation and WhatsApp send
+  const form = document.getElementById('formPesanan');
+  const alertBox = document.getElementById('alertBox');
+  const submitBtn = document.getElementById('submitBtn');
+  const WHATSAPP_NUMBER = '6285702791646'; // target WA (without +)
+
+  function showAlert(message, isError = false) {
+    alertBox.classList.remove('error');
+    if (isError) alertBox.classList.add('error');
+    alertBox.style.display = "block";
+    alertBox.innerHTML = escapeHTML(message);
+    // hide after a while if not an error
+    if (!isError) setTimeout(() => alertBox.style.display = "none", 7000);
+  }
+
+  function isDateInPast(dateStr) {
+    if (!dateStr) return false;
+    const selected = new Date(dateStr);
+    const now = new Date();
+    // compare only date portion
+    selected.setHours(0,0,0,0);
+    now.setHours(0,0,0,0);
+    return selected < now;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    // Simple HTML5 validity + custom checks
+    if (!form.checkValidity()) {
+      showAlert('Form belum lengkap atau ada format yang salah. Mohon periksa kembali.', true);
+      form.reportValidity();
+      return;
+    }
+
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const layanan = document.getElementById('layanan').value;
+    const tanggal = document.getElementById('tanggal').value;
+    const jam = document.getElementById('jam').value;
+    const deskripsi = document.getElementById('deskripsi').value.trim();
+
+    if (isDateInPast(tanggal)) {
+      showAlert('Tanggal pemesanan tidak boleh di masa lalu.', true);
+      return;
+    }
+
+    // Build message for WhatsApp
+    const msgLines = [
+      'Halo DEVATRANS, saya ingin melakukan pemesanan:',
+      `Nama: ${nama}`,
+      `Email: ${email}`,
+      `WhatsApp: ${phone}`,
+      `Layanan: ${layanan}`,
+      `Tanggal: ${tanggal} ${jam ? ('| Jam: ' + jam) : ''}`,
+      `Detail: ${deskripsi}`
+    ];
+    const msg = encodeURIComponent(msgLines.join('\n'));
+
+    // Show quick success alert in page
+    showAlert(`Terima kasih, <b>${escapeHTML(nama)}</b>! Menyiapkan pesan WhatsApp...`);
+
+    // Open WhatsApp web / app
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+    // Give visual feedback and then open WA
+    submitBtn.disabled = true;
+    setTimeout(() => {
+      window.open(waUrl, '_blank', 'noopener');
+      submitBtn.disabled = false;
+    }, 700);
+  });
+
+  // Canvas particle with DPR support and adaptive count
+  (function() {
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let w = 0, h = 0;
+    function init() {
+      const ratio = window.devicePixelRatio || 1;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      canvas.width = Math.floor(w * ratio);
+      canvas.height = Math.floor(h * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const baseCount = 70;
+      const count = (Math.min(w, 800) < 400) ? Math.round(baseCount * 0.5) : baseCount;
+      particles = Array.from({length: count}, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 0.6,
+        dx: (Math.random() - 0.5) * 0.6,
+        dy: (Math.random() - 0.5) * 0.6
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10;
+        if (p.y > h + 10) p.y = -10;
+      });
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', () => { init(); });
+    init();
+    draw();
+  })();
+
+  // Keyboard support: allow Enter on nav links to work via onclick
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('keypress', (ev) => {
+      if (ev.key === 'Enter') a.click();
+    });
+  });
+
+  // On load: focus main content if fragment present
+  window.addEventListener('load', () => {
+    const hash = location.hash.replace('#','');
+    if (hash) showSection(hash);
+  });
+</script>
+
+</body>
+</html>
